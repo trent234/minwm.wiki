@@ -17,14 +17,34 @@ Double tap volume up to launch to global menu screen, then tap volume down until
 
 Check what IP was assigned to your phone, I did so by logging on to my router and checking there. For me, I see the phone was assigned 192.169.1.15 on my LAN.
 
-SSH into your phone like so:
-`$ ssh mo@192.168.1.15`
+SSH into your phone like so:  
+`$ ssh mo@192.168.1.15`  
 
-TBD
-sudo apk -U upgrade
-cd opt/ 
-git clone..
-make..
+Install git so we can clone this repo  
+`$ sudo apk add git`  
+
+Get this repo  
+`$ sudo git clone https://github.com/trent234/minwm.git`  
+
+Set permisions on prep_sxmo.sh so we can run it  
+`sudo chmod u+x prep_sxmo.sh`  
+
+And run it to take care of the rest of the dependencies  
+`sudo ./prep_sxmo.sh`  
+
+Now run make to build minwm
+`make`
+
+Now the binary is ready to run. We'll need to run this on the phone itself.
+Close nmtui by holding volume down. open up a terminal by double tapping volume up to get the global menu, select apps, then select st. 
+
+Then cd into minw
+`cd minmw` 
+and run it with 
+`./minwm`
+
+And the program will have launched on your phone!
+The build process will be improved as the program itself improves, so stay tuned.
 
 
 
